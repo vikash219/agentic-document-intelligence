@@ -36,3 +36,25 @@ SHA-256 of the exact `test.json`: `007b6a40b0c65247f881627375c3d2e9b6aeeb5dfa899
 CUAD evaluates **clause evidence retrieval from prepared contract text**. It does not measure legal judgment HTML/PDF conversion, OCR fidelity, precision, field extraction on arbitrary contracts, LLM accuracy, or legal correctness. The separate synthetic fixture tests in this repository assess document ingestion and review gating. Future work should evaluate raw public judgments, a gold-annotated PDF/HTML corpus, scanned layouts, and a learned model. Do not use benchmark scores as production accuracy claims.
 
 Dataset attribution: Hendrycks, D., Burns, C., Chen, A., Ball, S. (2021), *CUAD: An Expert-Annotated NLP Dataset for Legal Contract Review*. [Paper](https://arxiv.org/abs/2103.06268). The dataset license governs dataset records and derived reports separately from this repository's code license.
+
+## Independent real court PDF extraction audit
+
+Additional smoke test: two born-digital civil court opinions from the U.S. Government Publishing Office's [United States Courts Opinions collection](https://www.govinfo.gov/app/collection/USCOURTS/), 14 pages total. The pipeline's page text was compared with independently extracted Poppler `pdftotext` output using normalized token multiset F1 and sequence similarity. Eight manually selected first-page metadata/heading anchors were checked against the pipeline output.
+
+| Coverage / agreement | Result |
+|---|---:|
+| Documents / pages processed | 2 / 14 |
+| Selected page-1 anchors found | 8 / 8 |
+| Mean per-page token multiset F1 vs Poppler | 99.51% |
+| Mean per-page sequence similarity vs Poppler | 98.84% |
+
+These are concordance and smoke-test measurements, not independently annotated full-text accuracy. Both extraction engines may share errors; this small purposive sample is not representative of all courts or scanned PDFs. No claim is made about complete citation or footnote preservation. Exact source URLs and file hashes, page-level scores and anchor checks are in [court_pdf_report.json](court_pdf_report.json).
+
+Reproduce with PyMuPDF from requirements.txt and Poppler installed:
+
+```bash
+mkdir -p court-pdfs
+curl -fL https://www.govinfo.gov/content/pkg/USCOURTS-njd-2_14-cv-06997/pdf/USCOURTS-njd-2_14-cv-06997-2.pdf -o court-pdfs/order-njd.pdf
+curl -fL https://www.govinfo.gov/content/pkg/USCOURTS-dcd-1_02-cv-02271/pdf/USCOURTS-dcd-1_02-cv-02271-1.pdf -o court-pdfs/order-dcd.pdf
+python benchmark_court_pdf.py court-pdfs
+```

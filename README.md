@@ -37,6 +37,8 @@ The CLI accepts local PDF, HTML and TXT inputs (20 MB and 100 PDF pages maximum)
 
 [CUAD clause evidence retrieval](BENCHMARK.md): official expert-annotated test split, 102 commercial contracts, 4,182 queries, 1,244 answerable queries and 2,643 validated gold spans. Compare two deterministic retrievers with transparent coverage metrics. **BM25 query any-span hit@10: 69.13%; full individual gold-span recall@10: 44.00%.** These are retrieval metrics, not PDF conversion accuracy.
 
+**Real court PDF audit:** two public GovInfo court opinions (14 pages), 8/8 selected first-page anchors found; mean page token multiset F1 vs independent Poppler extraction 99.51%. This is cross-parser agreement, not gold full-text accuracy. See [page-level evidence](court_pdf_report.json).
+
 ## Reproducible fixture evaluation
 
 | Fixture | Expected outcome |
@@ -50,7 +52,7 @@ See `report.json` and `audit.json`. Expected judgment records are in `expected.j
 
 ## Design decisions
 
-This version uses deterministic stage orchestration, not a trained LLM or autonomous multi-agent system. Its evidence validation confirms literal support, not legal accuracy or factual entailment. The classifier and PDF reading order are intentionally narrow. Scanned pages are flagged for OCR; complex layouts, tables, real-world legal corpora, reviewer persistence and measured model evaluation remain follow-up work. A future model-assisted extraction stage should emit evidence references for independent verification, never rewrite the source silently.
+This version uses deterministic stage orchestration, not a trained LLM or autonomous multi-agent system. Its evidence validation confirms literal support, not legal accuracy or factual entailment. The classifier and PDF reading order are intentionally narrow. Scanned pages are flagged for OCR; complex layouts, tables, larger gold-annotated real-world legal corpora, reviewer persistence and measured model evaluation remain follow-up work. A future model-assisted extraction stage should emit evidence references for independent verification, never rewrite the source silently.
 
 ## Repository files
 

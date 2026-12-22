@@ -1,0 +1,163 @@
+{
+  "scope": "Two public court PDFs; manually selected first-page anchor check; independent Poppler extraction concordance, not ground-truth accuracy",
+  "documents": 2,
+  "pages": 14,
+  "anchors_found": 8,
+  "anchors_total": 8,
+  "mean_page_multiset_f1": 0.9951272545289507,
+  "mean_page_sequence_similarity": 0.9883634472820907,
+  "documents_detail": [
+    {
+      "name": "order-njd.pdf",
+      "url": "https://www.govinfo.gov/content/pkg/USCOURTS-njd-2_14-cv-06997/pdf/USCOURTS-njd-2_14-cv-06997-2.pdf",
+      "sha256": "a14ac2418ec310fa3bab3832c915ea56c0c6a515e79be2a3ed712d5a853505a4",
+      "pages": 3,
+      "warnings": [],
+      "anchors": [
+        {
+          "anchor": "DISTRICT OF NEW JERSEY",
+          "found": true
+        },
+        {
+          "anchor": "Civil Action No. 14-6997",
+          "found": true
+        },
+        {
+          "anchor": "OPINION & ORDER",
+          "found": true
+        },
+        {
+          "anchor": "ECF No. 183",
+          "found": true
+        }
+      ],
+      "per_page": [
+        {
+          "page": 1,
+          "pipeline_tokens": 240,
+          "poppler_tokens": 240,
+          "token_multiset_f1": 1.0,
+          "sequence_similarity": 1.0
+        },
+        {
+          "page": 2,
+          "pipeline_tokens": 423,
+          "poppler_tokens": 423,
+          "token_multiset_f1": 1.0,
+          "sequence_similarity": 1.0
+        },
+        {
+          "page": 3,
+          "pipeline_tokens": 328,
+          "poppler_tokens": 328,
+          "token_multiset_f1": 1.0,
+          "sequence_similarity": 1.0
+        }
+      ]
+    },
+    {
+      "name": "order-dcd.pdf",
+      "url": "https://www.govinfo.gov/content/pkg/USCOURTS-dcd-1_02-cv-02271/pdf/USCOURTS-dcd-1_02-cv-02271-1.pdf",
+      "sha256": "a534aada95a3c233763cf0e3391cbf67f8a9461e7b72a18c7edf768b95332c5b",
+      "pages": 11,
+      "warnings": [],
+      "anchors": [
+        {
+          "anchor": "FOR THE DISTRICT OF COLUMBIA",
+          "found": true
+        },
+        {
+          "anchor": "Civil Action No. 02-2271",
+          "found": true
+        },
+        {
+          "anchor": "MEMORANDUM OPINION AND ORDER",
+          "found": true
+        },
+        {
+          "anchor": "Rule 11",
+          "found": true
+        }
+      ],
+      "per_page": [
+        {
+          "page": 1,
+          "pipeline_tokens": 192,
+          "poppler_tokens": 192,
+          "token_multiset_f1": 1.0,
+          "sequence_similarity": 0.96875
+        },
+        {
+          "page": 2,
+          "pipeline_tokens": 250,
+          "poppler_tokens": 248,
+          "token_multiset_f1": 0.9879518072289156,
+          "sequence_similarity": 0.9759036144578314
+        },
+        {
+          "page": 3,
+          "pipeline_tokens": 261,
+          "poppler_tokens": 260,
+          "token_multiset_f1": 0.9942418426103646,
+          "sequence_similarity": 0.9673704414587332
+        },
+        {
+          "page": 4,
+          "pipeline_tokens": 252,
+          "poppler_tokens": 252,
+          "token_multiset_f1": 1.0,
+          "sequence_similarity": 0.996031746031746
+        },
+        {
+          "page": 5,
+          "pipeline_tokens": 234,
+          "poppler_tokens": 233,
+          "token_multiset_f1": 0.9935760171306209,
+          "sequence_similarity": 0.9850107066381156
+        },
+        {
+          "page": 6,
+          "pipeline_tokens": 276,
+          "poppler_tokens": 275,
+          "token_multiset_f1": 0.9945553539019963,
+          "sequence_similarity": 0.9945553539019963
+        },
+        {
+          "page": 7,
+          "pipeline_tokens": 254,
+          "poppler_tokens": 253,
+          "token_multiset_f1": 0.9940828402366864,
+          "sequence_similarity": 0.9940828402366864
+        },
+        {
+          "page": 8,
+          "pipeline_tokens": 239,
+          "poppler_tokens": 238,
+          "token_multiset_f1": 0.9937106918238994,
+          "sequence_similarity": 0.989517819706499
+        },
+        {
+          "page": 9,
+          "pipeline_tokens": 257,
+          "poppler_tokens": 256,
+          "token_multiset_f1": 0.9941520467836257,
+          "sequence_similarity": 0.98635477582846
+        },
+        {
+          "page": 10,
+          "pipeline_tokens": 245,
+          "poppler_tokens": 244,
+          "token_multiset_f1": 0.9938650306748467,
+          "sequence_similarity": 0.9938650306748467
+        },
+        {
+          "page": 11,
+          "pipeline_tokens": 105,
+          "poppler_tokens": 104,
+          "token_multiset_f1": 0.9856459330143541,
+          "sequence_similarity": 0.9856459330143541
+        }
+      ]
+    }
+  ]
+}
