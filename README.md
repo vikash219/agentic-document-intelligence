@@ -33,6 +33,10 @@ python fidelity.py
 
 The CLI accepts local PDF, HTML and TXT inputs (20 MB and 100 PDF pages maximum). Output contains extracted spans, evidence, review reasons and stage traces.
 
+## Public real-data benchmark
+
+[CUAD clause evidence retrieval](BENCHMARK.md): official expert-annotated test split, 102 commercial contracts, 4,182 queries, 1,244 answerable queries and 2,643 validated gold spans. Compare two deterministic retrievers with transparent coverage metrics. **BM25 query any-span hit@10: 69.13%; full individual gold-span recall@10: 44.00%.** These are retrieval metrics, not PDF conversion accuracy.
+
 ## Reproducible fixture evaluation
 
 | Fixture | Expected outcome |

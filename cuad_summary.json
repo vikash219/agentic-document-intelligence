@@ -1,0 +1,131 @@
+{
+  "dataset": "CUAD v1 official test.json",
+  "dataset_url": "https://github.com/The-Atticus-Project/cuad/blob/main/data.zip",
+  "data_license": "CC BY 4.0 (The Atticus Project)",
+  "test_json_sha256": "007b6a40b0c65247f881627375c3d2e9b6aeeb5dfa89957494feed0765a1a073",
+  "documents": 102,
+  "totals": {
+    "queries": 4182,
+    "positive_queries": 1244,
+    "scored_queries": 1244,
+    "scored_gold_spans": 2643,
+    "unanswerable": 2938
+  },
+  "protocol": {
+    "window_tokens": 120,
+    "stride_tokens": 60,
+    "k": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "answerable_only": true,
+    "gold_spans_exact_offset_check": true,
+    "no_model_training_or_tuning": true,
+    "half_coverage": "at least 50% of annotated span characters in one retrieved window",
+    "full_coverage": "100% of annotated span within one retrieved window"
+  },
+  "metrics": {
+    "overlap": {
+      "1": {
+        "query_any_span_half": 0.30787781350482313,
+        "query_all_spans_half": 0.22347266881028938,
+        "gold_span_half_recall": 0.16988270904275446,
+        "gold_span_full_recall": 0.13129020052970108,
+        "counts": {
+          "any_half": 383,
+          "all_half": 278,
+          "span_half": 449,
+          "span_full": 347
+        }
+      },
+      "3": {
+        "query_any_span_half": 0.4638263665594855,
+        "query_all_spans_half": 0.34646302250803857,
+        "gold_span_half_recall": 0.2958758986000757,
+        "gold_span_full_recall": 0.24328414680287552,
+        "counts": {
+          "any_half": 577,
+          "all_half": 431,
+          "span_half": 782,
+          "span_full": 643
+        }
+      },
+      "5": {
+        "query_any_span_half": 0.5586816720257235,
+        "query_all_spans_half": 0.4204180064308682,
+        "gold_span_half_recall": 0.376844494892168,
+        "gold_span_full_recall": 0.3125236473704124,
+        "counts": {
+          "any_half": 695,
+          "all_half": 523,
+          "span_half": 996,
+          "span_full": 826
+        }
+      },
+      "10": {
+        "query_any_span_half": 0.6889067524115756,
+        "query_all_spans_half": 0.5434083601286174,
+        "gold_span_half_recall": 0.5274309496783958,
+        "gold_span_full_recall": 0.4498675747256905,
+        "counts": {
+          "any_half": 857,
+          "all_half": 676,
+          "span_half": 1394,
+          "span_full": 1189
+        }
+      }
+    },
+    "bm25": {
+      "1": {
+        "query_any_span_half": 0.3247588424437299,
+        "query_all_spans_half": 0.22588424437299034,
+        "gold_span_half_recall": 0.18312523647370413,
+        "gold_span_full_recall": 0.14112750662126372,
+        "counts": {
+          "any_half": 404,
+          "all_half": 281,
+          "span_half": 484,
+          "span_full": 373
+        }
+      },
+      "3": {
+        "query_any_span_half": 0.4847266881028939,
+        "query_all_spans_half": 0.34807073954983925,
+        "gold_span_half_recall": 0.3106318577374196,
+        "gold_span_full_recall": 0.24933787362845253,
+        "counts": {
+          "any_half": 603,
+          "all_half": 433,
+          "span_half": 821,
+          "span_full": 659
+        }
+      },
+      "5": {
+        "query_any_span_half": 0.5643086816720257,
+        "query_all_spans_half": 0.42443729903536975,
+        "gold_span_half_recall": 0.3813847900113507,
+        "gold_span_full_recall": 0.3117669315172153,
+        "counts": {
+          "any_half": 702,
+          "all_half": 528,
+          "span_half": 1008,
+          "span_full": 824
+        }
+      },
+      "10": {
+        "query_any_span_half": 0.6913183279742765,
+        "query_all_spans_half": 0.5602893890675241,
+        "gold_span_half_recall": 0.5225122966326144,
+        "gold_span_full_recall": 0.44003026863412786,
+        "counts": {
+          "any_half": 860,
+          "all_half": 697,
+          "span_half": 1381,
+          "span_full": 1163
+        }
+      }
+    }
+  }
+}
