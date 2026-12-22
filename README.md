@@ -1,0 +1,60 @@
+# Agentic Document Intelligence
+
+**Evidence first. Extract, verify, and route uncertain fields for review.**
+
+A self-contained, independent prototype of a staged document workflow for HTML, born-digital PDF and text. Includes a legal document fidelity experiment comparing normalized source records, paragraph order, dates, citations and footnotes.
+
+## What it demonstrates
+
+```
+Document -> Ingest (text + provenance) -> Classify -> Extract candidates
+                                               -> Verify evidence -> Review queue
+```
+
+- Detect invoice, agreement and judgment document families using transparent heuristics.
+- Preserve verbatim evidence and PDF page/bounding-box provenance.
+- Refuse ambiguous or unsupported fields rather than silently choosing a value.
+- Record a stage trace and source hash for reproducibility.
+- Audit normalized judgment text, record order and footnote links.
+- No paid APIs, credentials or employer material.
+
+## Try it
+
+Open [the sample dashboard](index.html) after downloading the repository.
+
+```bash
+python -m venv .venv
+# Activate the virtual environment for your operating system
+python -m pip install -r requirements.txt
+python -m unittest -v
+python document_intelligence.py source.html source.pdf invoice.html agreement.txt --output report.json
+python fidelity.py
+```
+
+The CLI accepts local PDF, HTML and TXT inputs (20 MB and 100 PDF pages maximum). Output contains extracted spans, evidence, review reasons and stage traces.
+
+## Reproducible fixture evaluation
+
+| Fixture | Expected outcome |
+|---|---|
+| Fictional judgment HTML and PDF | Verified fields and source fidelity |
+| Fictional invoice HTML | Verified number, date and total |
+| Fictional agreement text | Review: competing notice periods |
+| Deliberately corrupted judgment records | Review: changed date, dropped footnote and unresolved reference |
+
+See `report.json` and `audit.json`. Expected judgment records are in `expected.json`. All fixtures are fictional. No benchmark claims beyond the supplied fixtures.
+
+## Design decisions
+
+This version uses deterministic stage orchestration, not a trained LLM or autonomous multi-agent system. Its evidence validation confirms literal support, not legal accuracy or factual entailment. The classifier and PDF reading order are intentionally narrow. Scanned pages are flagged for OCR; complex layouts, tables, real-world legal corpora, reviewer persistence and measured model evaluation remain follow-up work. A future model-assisted extraction stage should emit evidence references for independent verification, never rewrite the source silently.
+
+## Repository files
+
+- `document_intelligence.py`: reusable ingestion, classification, extraction, verification and CLI
+- `fidelity.py`: controlled case-law conversion and independent expected-record audit
+- `test_document_intelligence.py`: nine regression and error-path tests
+- `source.html / source.pdf / invoice.html / agreement.txt`: synthetic fixtures
+- `report.json / audit.json / cleaned.html`: reproducible output artifacts
+- `index.html`: interactive static report viewer
+
+Independent portfolio project; not a Thomson Reuters or client system. See LICENSE.

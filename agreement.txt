@@ -1,0 +1,5 @@
+Fictional sample agreement
+Effective date: 2026-12-01
+Notice period: 30 days
+Governing law: Example jurisdiction.
+Amendment: Notice period: 60 days

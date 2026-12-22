@@ -1,0 +1,30 @@
+{
+  "dataset": "Fictional, controlled single judgment; not production benchmark",
+  "html": {
+    "status": "PASS",
+    "expected_records": 11,
+    "actual_records": 11,
+    "issues": []
+  },
+  "pdf": {
+    "status": "PASS",
+    "expected_records": 11,
+    "actual_records": 11,
+    "issues": []
+  },
+  "fault_injection": {
+    "status": "REVIEW",
+    "expected_records": 11,
+    "actual_records": 10,
+    "issues": [
+      "Record order/coverage mismatch",
+      "Missing or altered: p1",
+      "Missing or altered: fn2",
+      "Unresolved footnote: fn2"
+    ]
+  },
+  "sources": {
+    "source.html": "47e9a098911cef99f76e548d0b34f976eeebc7b30207b3ce32e27206cfb4d81b",
+    "source.pdf": "f33c264debf44db808bdeb04ecf1bea5767b1052ac0eaabbc40ae20d006b191a"
+  }
+}

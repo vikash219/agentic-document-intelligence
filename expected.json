@@ -1,0 +1,13 @@
+[
+ {"id":"title","text":"Northbridge v. Meridian (fictional)"},
+ {"id":"court","text":"Illustrative Civil Court | Example No. 001 | 12 May 2026"},
+ {"id":"heading-1","text":"Background"},
+ {"id":"p1","text":"[1] The parties agreed to a delivery date of 15 March. The defendant received written notice on 10 March.[fn1]"},
+ {"id":"heading-2","text":"Reasons"},
+ {"id":"p2","text":"[2] The court considers the written agreement, including clause 4(b). The cited authority is Example Authority [2020] EX 12, para. 8 (fictional)."},
+ {"id":"p3","text":"[3] The record does not establish whether the goods arrived on 15 March. No finding is made on that question.[fn2]"},
+ {"id":"heading-3","text":"Disposition"},
+ {"id":"p4","text":"[4] The application is dismissed. Costs are reserved."},
+ {"id":"fn1","text":"[fn1] Notice exhibited at page 7 of the illustrative record."},
+ {"id":"fn2","text":"[fn2] The date remains disputed in this fictional example."}
+]

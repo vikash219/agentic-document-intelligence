@@ -1,0 +1,630 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Document Intelligence | Evidence review</title><style>
+*{box-sizing:border-box}body{margin:0;color:#122c39;background:#f4f6f7;font:15px/1.5 system-ui,sans-serif}header{background:#112e3a;color:#fff;padding:32px max(6vw,20px)}header h1{font-size:clamp(26px,4vw,40px);margin:0 0 6px}header p{color:#c3d7dd;margin:0}main{max-width:1240px;margin:auto;padding:24px}label{display:block;font-weight:650}select{padding:10px;border:1px solid #9cb0b8;background:white;border-radius:6px;max-width:100%}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}article,section{background:white;border:1px solid #d5dfe0;border-radius:10px;padding:18px}section{margin:14px 0}h2{font-size:20px;margin:0 0 12px}h3{font-size:15px;margin:0;color:#3d5c69}.metric{font-size:29px;font-weight:750;margin:5px 0}.pass{color:#107662}.warn{color:#a96416}small{color:#57717e}.field{display:grid;grid-template-columns:minmax(120px,1fr) 3fr;gap:14px;border-top:1px solid #e3e9ea;padding:12px 0}blockquote{margin:6px 0;padding:8px 12px;background:#eef5f7;border-left:3px solid #5892a4}ul{padding-left:20px}.steps{display:flex;gap:8px;flex-wrap:wrap}.step{background:#eef5f7;border-radius:6px;padding:10px 15px}.source{font-size:14px;overflow-wrap:anywhere}a{color:#0e6581}button{background:#1d6478;border:0;color:white;padding:8px 13px;border-radius:6px;cursor:pointer}footer{max-width:1240px;margin:auto;padding:0 24px 24px;color:#526975}
+</style><header><h1>Agentic Document Intelligence</h1><p>Evidence-linked extraction · Verification · Review queue</p></header><main><label for="doc">Choose a synthetic source document</label><select id="doc"></select> <a href="cleaned.html">Read cleaned judgment</a><div id="metrics" class="grid"></div><section><h2>Workflow trace</h2><div class="steps" id="steps"></div></section><section><h2>Extracted fields and supporting evidence</h2><div id="fields"></div></section><section><h2>Human review queue</h2><div id="review"></div></section><section><h2>Source spans</h2><div id="spans"></div></section><section><h2>Legal text fidelity experiment</h2><div id="audit"></div></section></main><footer>Independent prototype · Synthetic fixtures · Static report viewer, not live LLM inference. Local CLI runs extraction on new documents.</footer><script>
+const reports=[
+  {
+    "source": "source.html",
+    "sha256": "47e9a098911cef99f76e548d0b34f976eeebc7b30207b3ce32e27206cfb4d81b",
+    "document_type": "judgment",
+    "classification_scores": {
+      "invoice": 0,
+      "agreement": 1,
+      "judgment": 3
+    },
+    "status": "VERIFIED",
+    "spans": [
+      {
+        "id": "h1",
+        "text": "Northbridge v. Meridian (fictional)",
+        "page": null,
+        "bbox": null
+      },
+      {
+        "id": "h2",
+        "text": "Illustrative Civil Court | Example No. 001 | 12 May 2026",
+        "page": null,
+        "bbox": null
+      },
+      {
+        "id": "h3",
+        "text": "Background",
+        "page": null,
+        "bbox": null
+      },
+      {
+        "id": "h4",
+        "text": "[1] The parties agreed to a delivery date of 15 March. The defendant received written notice on 10 March.[fn1]",
+        "page": null,
+        "bbox": null
+      },
+      {
+        "id": "h5",
+        "text": "Reasons",
+        "page": null,
+        "bbox": null
+      },
+      {
+        "id": "h6",
+        "text": "[2] The court considers the written agreement, including clause 4(b). The cited authority is Example Authority [2020] EX 12, para. 8 (fictional).",
+        "page": null,
+        "bbox": null
+      },
+      {
+        "id": "h7",
+        "text": "[3] The record does not establish whether the goods arrived on 15 March. No finding is made on that question.[fn2]",
+        "page": null,
+        "bbox": null
+      },
+      {
+        "id": "h8",
+        "text": "Disposition",
+        "page": null,
+        "bbox": null
+      },
+      {
+        "id": "h9",
+        "text": "[4] The application is dismissed. Costs are reserved.",
+        "page": null,
+        "bbox": null
+      },
+      {
+        "id": "h10",
+        "text": "[fn1] Notice exhibited at page 7 of the illustrative record.",
+        "page": null,
+        "bbox": null
+      },
+      {
+        "id": "h11",
+        "text": "[fn2] The date remains disputed in this fictional example.",
+        "page": null,
+        "bbox": null
+      }
+    ],
+    "fields": {
+      "case_name": {
+        "status": "verified",
+        "value": "Northbridge v. Meridian (fictional)",
+        "evidence": [
+          {
+            "value": "Northbridge v. Meridian (fictional)",
+            "span_id": "h1",
+            "quote": "Northbridge v. Meridian (fictional)",
+            "page": null
+          }
+        ]
+      },
+      "case_number": {
+        "status": "verified",
+        "value": "001",
+        "evidence": [
+          {
+            "value": "001",
+            "span_id": "h2",
+            "quote": "Example No. 001",
+            "page": null
+          }
+        ]
+      },
+      "disposition": {
+        "status": "verified",
+        "value": "The application is dismissed.",
+        "evidence": [
+          {
+            "value": "The application is dismissed.",
+            "span_id": "h9",
+            "quote": "The application is dismissed.",
+            "page": null
+          }
+        ]
+      }
+    },
+    "review_queue": [],
+    "trace": [
+      {
+        "stage": "ingest",
+        "spans": 11
+      },
+      {
+        "stage": "classify",
+        "result": "judgment"
+      },
+      {
+        "stage": "extract",
+        "fields": 3
+      },
+      {
+        "stage": "verify",
+        "verified": 3
+      },
+      {
+        "stage": "route",
+        "review_items": 0
+      }
+    ]
+  },
+  {
+    "source": "source.pdf",
+    "sha256": "f33c264debf44db808bdeb04ecf1bea5767b1052ac0eaabbc40ae20d006b191a",
+    "document_type": "judgment",
+    "classification_scores": {
+      "invoice": 0,
+      "agreement": 1,
+      "judgment": 3
+    },
+    "status": "VERIFIED",
+    "spans": [
+      {
+        "id": "p1b1",
+        "text": "SYNTHETIC TRAINING EXAMPLE - NOT A REAL CASE",
+        "page": 1,
+        "bbox": [
+          48.0,
+          33.3,
+          307.46,
+          47.07
+        ]
+      },
+      {
+        "id": "p1b2",
+        "text": "Northbridge v. Meridian (fictional)",
+        "page": 1,
+        "bbox": [
+          48.0,
+          65.16,
+          332.98,
+          91.48
+        ]
+      },
+      {
+        "id": "p1b3",
+        "text": "Illustrative Civil Court | Example No. 001 | 12 May 2026",
+        "page": 1,
+        "bbox": [
+          48.0,
+          108.36,
+          322.46,
+          124.37
+        ]
+      },
+      {
+        "id": "p1b4",
+        "text": "Background",
+        "page": 1,
+        "bbox": [
+          48.0,
+          135.38,
+          121.91,
+          154.77
+        ]
+      },
+      {
+        "id": "p1b5",
+        "text": "[1] The parties agreed to a delivery date of 15 March. The defendant received written notice on 10 March.[fn1]",
+        "page": 1,
+        "bbox": [
+          48.0,
+          168.36,
+          519.86,
+          201.37
+        ]
+      },
+      {
+        "id": "p1b6",
+        "text": "Reasons",
+        "page": 1,
+        "bbox": [
+          48.0,
+          212.38,
+          97.0,
+          231.77
+        ]
+      },
+      {
+        "id": "p1b7",
+        "text": "[2] The court considers the written agreement, including clause 4(b). The cited authority is Example Authority [2020] EX 12, para. 8 (fictional).",
+        "page": 1,
+        "bbox": [
+          48.0,
+          245.36,
+          528.58,
+          278.37
+        ]
+      },
+      {
+        "id": "p1b8",
+        "text": "[3] The record does not establish whether the goods arrived on 15 March. No finding is made on that question.[fn2]",
+        "page": 1,
+        "bbox": [
+          48.0,
+          291.36,
+          532.25,
+          324.37
+        ]
+      },
+      {
+        "id": "p1b9",
+        "text": "Disposition",
+        "page": 1,
+        "bbox": [
+          48.0,
+          335.38,
+          114.91,
+          354.77
+        ]
+      },
+      {
+        "id": "p1b10",
+        "text": "[4] The application is dismissed. Costs are reserved.",
+        "page": 1,
+        "bbox": [
+          48.0,
+          368.36,
+          298.3,
+          384.37
+        ]
+      },
+      {
+        "id": "p1b11",
+        "text": "[fn1] Notice exhibited at page 7 of the illustrative record.",
+        "page": 1,
+        "bbox": [
+          48.0,
+          409.36,
+          322.61,
+          425.37
+        ]
+      },
+      {
+        "id": "p1b12",
+        "text": "[fn2] The date remains disputed in this fictional example.",
+        "page": 1,
+        "bbox": [
+          48.0,
+          438.36,
+          323.63,
+          454.37
+        ]
+      },
+      {
+        "id": "p1b13",
+        "text": "Page 1",
+        "page": 1,
+        "bbox": [
+          48.0,
+          743.25,
+          79.69,
+          756.99
+        ]
+      }
+    ],
+    "fields": {
+      "case_name": {
+        "status": "verified",
+        "value": "Northbridge v. Meridian (fictional)",
+        "evidence": [
+          {
+            "value": "Northbridge v. Meridian (fictional)",
+            "span_id": "p1b2",
+            "quote": "Northbridge v. Meridian (fictional)",
+            "page": 1
+          }
+        ]
+      },
+      "case_number": {
+        "status": "verified",
+        "value": "001",
+        "evidence": [
+          {
+            "value": "001",
+            "span_id": "p1b3",
+            "quote": "Example No. 001",
+            "page": 1
+          }
+        ]
+      },
+      "disposition": {
+        "status": "verified",
+        "value": "The application is dismissed.",
+        "evidence": [
+          {
+            "value": "The application is dismissed.",
+            "span_id": "p1b10",
+            "quote": "The application is dismissed.",
+            "page": 1
+          }
+        ]
+      }
+    },
+    "review_queue": [],
+    "trace": [
+      {
+        "stage": "ingest",
+        "spans": 13
+      },
+      {
+        "stage": "classify",
+        "result": "judgment"
+      },
+      {
+        "stage": "extract",
+        "fields": 3
+      },
+      {
+        "stage": "verify",
+        "verified": 3
+      },
+      {
+        "stage": "route",
+        "review_items": 0
+      }
+    ]
+  },
+  {
+    "source": "invoice.html",
+    "sha256": "8760a97e508909f2c94541372ffea8ba8ba3437ae0996d5ed93a42b0fd8f3edb",
+    "document_type": "invoice",
+    "classification_scores": {
+      "invoice": 2,
+      "agreement": 0,
+      "judgment": 0
+    },
+    "status": "VERIFIED",
+    "spans": [
+      {
+        "id": "h1",
+        "text": "Invoice No: INV-021",
+        "page": null,
+        "bbox": null
+      },
+      {
+        "id": "h2",
+        "text": "Invoice date: 2026-11-15",
+        "page": null,
+        "bbox": null
+      },
+      {
+        "id": "h3",
+        "text": "Supplier: Example Logistics (fictional)",
+        "page": null,
+        "bbox": null
+      },
+      {
+        "id": "h4",
+        "text": "Grand total: USD 1,250.00",
+        "page": null,
+        "bbox": null
+      }
+    ],
+    "fields": {
+      "invoice_number": {
+        "status": "verified",
+        "value": "INV-021",
+        "evidence": [
+          {
+            "value": "INV-021",
+            "span_id": "h1",
+            "quote": "Invoice No: INV-021",
+            "page": null
+          }
+        ]
+      },
+      "total": {
+        "status": "verified",
+        "value": "USD 1,250.00",
+        "evidence": [
+          {
+            "value": "USD 1,250.00",
+            "span_id": "h4",
+            "quote": "Grand total: USD 1,250.00",
+            "page": null
+          }
+        ]
+      },
+      "date": {
+        "status": "verified",
+        "value": "2026-11-15",
+        "evidence": [
+          {
+            "value": "2026-11-15",
+            "span_id": "h2",
+            "quote": "Invoice date: 2026-11-15",
+            "page": null
+          }
+        ]
+      }
+    },
+    "review_queue": [],
+    "trace": [
+      {
+        "stage": "ingest",
+        "spans": 4
+      },
+      {
+        "stage": "classify",
+        "result": "invoice"
+      },
+      {
+        "stage": "extract",
+        "fields": 3
+      },
+      {
+        "stage": "verify",
+        "verified": 3
+      },
+      {
+        "stage": "route",
+        "review_items": 0
+      }
+    ]
+  },
+  {
+    "source": "agreement.txt",
+    "sha256": "5f74c8a1dad9e4ad6eb11b1774340ed70a23b4302c892cf46221030e2bd60478",
+    "document_type": "agreement",
+    "classification_scores": {
+      "invoice": 0,
+      "agreement": 3,
+      "judgment": 0
+    },
+    "status": "REVIEW",
+    "spans": [
+      {
+        "id": "t1",
+        "text": "Fictional sample agreement",
+        "page": null,
+        "bbox": null
+      },
+      {
+        "id": "t2",
+        "text": "Effective date: 2026-12-01",
+        "page": null,
+        "bbox": null
+      },
+      {
+        "id": "t3",
+        "text": "Notice period: 30 days",
+        "page": null,
+        "bbox": null
+      },
+      {
+        "id": "t4",
+        "text": "Governing law: Example jurisdiction.",
+        "page": null,
+        "bbox": null
+      },
+      {
+        "id": "t5",
+        "text": "Amendment: Notice period: 60 days",
+        "page": null,
+        "bbox": null
+      }
+    ],
+    "fields": {
+      "effective_date": {
+        "status": "verified",
+        "value": "2026-12-01",
+        "evidence": [
+          {
+            "value": "2026-12-01",
+            "span_id": "t2",
+            "quote": "Effective date: 2026-12-01",
+            "page": null
+          }
+        ]
+      },
+      "notice_period": {
+        "status": "review",
+        "value": null,
+        "evidence": [
+          {
+            "value": "30 days",
+            "span_id": "t3",
+            "quote": "Notice period: 30 days",
+            "page": null
+          },
+          {
+            "value": "60 days",
+            "span_id": "t5",
+            "quote": "Notice period: 60 days",
+            "page": null
+          }
+        ]
+      },
+      "governing_law": {
+        "status": "verified",
+        "value": "Example jurisdiction",
+        "evidence": [
+          {
+            "value": "Example jurisdiction",
+            "span_id": "t4",
+            "quote": "Governing law: Example jurisdiction",
+            "page": null
+          }
+        ]
+      }
+    },
+    "review_queue": [
+      {
+        "field": "notice_period",
+        "reason": "conflicting or unsupported evidence",
+        "candidates": [
+          {
+            "value": "30 days",
+            "span_id": "t3",
+            "quote": "Notice period: 30 days",
+            "page": null
+          },
+          {
+            "value": "60 days",
+            "span_id": "t5",
+            "quote": "Notice period: 60 days",
+            "page": null
+          }
+        ]
+      }
+    ],
+    "trace": [
+      {
+        "stage": "ingest",
+        "spans": 5
+      },
+      {
+        "stage": "classify",
+        "result": "agreement"
+      },
+      {
+        "stage": "extract",
+        "fields": 3
+      },
+      {
+        "stage": "verify",
+        "verified": 2
+      },
+      {
+        "stage": "route",
+        "review_items": 1
+      }
+    ]
+  }
+];const audit={
+  "dataset": "Fictional, controlled single judgment; not production benchmark",
+  "html": {
+    "status": "PASS",
+    "expected_records": 11,
+    "actual_records": 11,
+    "issues": []
+  },
+  "pdf": {
+    "status": "PASS",
+    "expected_records": 11,
+    "actual_records": 11,
+    "issues": []
+  },
+  "fault_injection": {
+    "status": "REVIEW",
+    "expected_records": 11,
+    "actual_records": 10,
+    "issues": [
+      "Record order/coverage mismatch",
+      "Missing or altered: p1",
+      "Missing or altered: fn2",
+      "Unresolved footnote: fn2"
+    ]
+  },
+  "sources": {
+    "source.html": "47e9a098911cef99f76e548d0b34f976eeebc7b30207b3ce32e27206cfb4d81b",
+    "source.pdf": "f33c264debf44db808bdeb04ecf1bea5767b1052ac0eaabbc40ae20d006b191a"
+  }
+};
+const el=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+reports.forEach((r,i)=>{let o=document.createElement('option');o.value=i;o.textContent=r.source;el('doc').append(o)});
+function draw(){const r=reports[Number(el('doc').value)];const f=Object.entries(r.fields);const verified=f.filter(([_,v])=>v.status==='verified').length;
+el('metrics').innerHTML=[['Document type',r.document_type,''],['Verified fields',verified+' / '+f.length,'pass'],['Review state',r.status,r.status==='VERIFIED'?'pass':'warn'],['Review items',r.review_queue.length,'']].map(([k,v,c])=>'<article><h3>'+esc(k)+'</h3><div class="metric '+c+'">'+esc(v)+'</div></article>').join('');
+el('steps').innerHTML=r.trace.map(s=>'<div class="step"><b>'+esc(s.stage)+'</b><br><small>'+esc(Object.entries(s).filter(([k])=>k!=='stage').map(([k,v])=>k+': '+v).join(' · '))+'</small></div>').join('');
+el('fields').innerHTML=f.map(([k,v])=>'<div class="field"><b>'+esc(k.replaceAll('_',' '))+'</b><div><b class="'+(v.status==='verified'?'pass':'warn')+'">'+esc(v.value??'Needs review')+'</b>'+v.evidence.map(e=>'<blockquote>'+esc(e.quote)+'<br><small>'+esc(e.span_id)+(e.page?' · Page '+e.page:'')+'</small></blockquote>').join('')+'</div></div>').join('')||'No reliable classification.';
+el('review').innerHTML=r.review_queue.length?'<ul>'+r.review_queue.map(x=>'<li><b>'+esc(x.field)+'</b>: '+esc(x.reason)+'</li>').join('')+'</ul>':'<span class="pass">No unresolved fields in this fixture.</span>';
+el('spans').innerHTML=r.spans.map(s=>'<div class="field"><small>'+esc(s.id)+(s.page?' · Page '+s.page:'')+'</small><div class="source">'+esc(s.text)+'</div></div>').join('');
+}el('doc').addEventListener('change',draw);draw();
+el('audit').innerHTML=['html','pdf','fault_injection'].map(k=>'<div class="field"><b>'+esc(k.replaceAll('_',' '))+'</b><div>'+esc(audit[k].status)+' · '+audit[k].actual_records+'/'+audit[k].expected_records+' records'+(audit[k].issues.length?'<ul>'+audit[k].issues.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>':'')+'</div></div>').join('');
+</script></html>
