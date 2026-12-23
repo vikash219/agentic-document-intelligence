@@ -1,0 +1,26 @@
+{
+  "task": "doc",
+  "mode": "actual local LLM generation, literal source gate",
+  "model": {
+    "name": "qwen2.5-1.5b-instruct",
+    "architecture": "qwen2",
+    "file_type": "15",
+    "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "llama_cpp_python": "0.3.38",
+    "n_ctx": 1024,
+    "threads": 4,
+    "seed": 42,
+    "temperature": 0
+  },
+  "sample": 734,
+  "exact_match": 0.055858310626702996,
+  "mean_token_f1": 0.194393789734444,
+  "source_exact_rate": 0.3065395095367847,
+  "gated_exact_match": 0.05449591280653951,
+  "gated_mean_f1": 0.15027054918455848,
+  "gold_context_hit_rate": 1,
+  "median_seconds": 1.61205,
+  "run_url": "https://github.com/vikash219/agentic-document-intelligence/actions/runs/51347546462",
+  "row_report_sha256": "af96bbbebe6f8a250a684ed535f09fdbc8da35131bd0bfc3db3a82c78848d4f2",
+  "verification": "SHA256 of each job report verified; IDs equal frozen evaluation IDs; aggregate metrics recalculated. Classification input hashes and gold labels matched."
+}
