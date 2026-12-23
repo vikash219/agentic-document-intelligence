@@ -1,0 +1,133 @@
+{
+  "task": "doc",
+  "mode": "actual local LLM generation, literal source gate",
+  "model": {
+    "name": "qwen2.5-1.5b-instruct",
+    "architecture": "qwen2",
+    "file_type": "15",
+    "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "llama_cpp_python": "0.3.38",
+    "n_ctx": 1024,
+    "threads": 4,
+    "seed": 42,
+    "temperature": 0
+  },
+  "sample": 6,
+  "exact_match": 0.16666666666666666,
+  "mean_token_f1": 0.40184415184415184,
+  "source_exact_rate": 0.8333333333333334,
+  "gated_exact_match": 0.16666666666666666,
+  "gated_mean_f1": 0.40184415184415184,
+  "gold_context_hit_rate": 1,
+  "median_seconds": 3.8710500000000003,
+  "rows": [
+    {
+      "id": "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT __Ip Ownership Assignment",
+      "source": "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT ",
+      "gold_context_hit": true,
+      "context_sha256": "c8fd87e2e4743243018ba74a260453f07231e082b8d2c2e77fd2fddb0a362aea",
+      "answer_sha256": "5f660c25c063dd7ef23d0439f4863bc48519e6e817cf50a8f0913a01f5ed21da",
+      "exact_match": false,
+      "token_f1": 0.2564102564102564,
+      "literal_source": true,
+      "gated_exact": false,
+      "gated_f1": 0.2564102564102564,
+      "seconds": 4.1227,
+      "tokens": {
+        "prompt_tokens": 274,
+        "completion_tokens": 24,
+        "total_tokens": 298
+      }
+    },
+    {
+      "id": "AIRSPANNETWORKSINC_04_11_2000-EX-10.5-Distributor Agreement__License Grant",
+      "source": "AIRSPANNETWORKSINC_04_11_2000-EX-10.5-Distributor Agreement",
+      "gold_context_hit": true,
+      "context_sha256": "ee4e6104e01caafe2c8a1a597159b24fe6c2b0d0c05759eee4f91c639c594930",
+      "answer_sha256": "6a93797ad0e46a8e48c732593dcedfde477506b0a2bb2cdf71c3f25fc7727b58",
+      "exact_match": false,
+      "token_f1": 0.43243243243243246,
+      "literal_source": true,
+      "gated_exact": false,
+      "gated_f1": 0.43243243243243246,
+      "seconds": 3.1372,
+      "tokens": {
+        "prompt_tokens": 204,
+        "completion_tokens": 24,
+        "total_tokens": 228
+      }
+    },
+    {
+      "id": "ONEMAINHOLDINGS,INC_02_20_2020-EX-99.D-JOINT FILING AGREEMENT__Agreement Date",
+      "source": "ONEMAINHOLDINGS,INC_02_20_2020-EX-99.D-JOINT FILING AGREEMENT",
+      "gold_context_hit": true,
+      "context_sha256": "97332864e9da67640d9a7b9f81232850782ac3b6a6b8a9f47c275eedf6980715",
+      "answer_sha256": "8c2af0fceb712a8c976ed20735fffc2c0026809592f30059f0213208113978c8",
+      "exact_match": true,
+      "token_f1": 1.0,
+      "literal_source": true,
+      "gated_exact": true,
+      "gated_f1": 1.0,
+      "seconds": 3.6194,
+      "tokens": {
+        "prompt_tokens": 221,
+        "completion_tokens": 11,
+        "total_tokens": 232
+      }
+    },
+    {
+      "id": "Reinsurance Group of America, Incorporated - A_R REMARKETING  AGREEMENT__Governing Law",
+      "source": "Reinsurance Group of America, Incorporated - A_R REMARKETING  AGREEMENT",
+      "gold_context_hit": true,
+      "context_sha256": "0e3fa36546ccb5283696204af7ad1da96570fcac0cef04964d8e48a035decd35",
+      "answer_sha256": "327285456cedc3719726cbad7378d228b820202e5060704dc5dc60efc6c7d1f5",
+      "exact_match": false,
+      "token_f1": 0.7222222222222222,
+      "literal_source": true,
+      "gated_exact": false,
+      "gated_f1": 0.7222222222222222,
+      "seconds": 3.092,
+      "tokens": {
+        "prompt_tokens": 226,
+        "completion_tokens": 24,
+        "total_tokens": 250
+      }
+    },
+    {
+      "id": "WestPharmaceuticalServicesInc_20200116_8-K_EX-10.1_11947529_EX-10.1_Supply Agreement__Agreement Date",
+      "source": "WestPharmaceuticalServicesInc_20200116_8-K_EX-10.1_11947529_EX-10.1_Supply Agreement",
+      "gold_context_hit": true,
+      "context_sha256": "cc710c903ba84d1209d0e90423b90ead5ceb42c165afe9647ee7f603d08c0b89",
+      "answer_sha256": "6c05d6fcb09ba6ead9ef5898122c567351c896d8b174494582ec72499dd509fd",
+      "exact_match": false,
+      "token_f1": 0.0,
+      "literal_source": false,
+      "gated_exact": false,
+      "gated_f1": 0,
+      "seconds": 6.7094,
+      "tokens": {
+        "prompt_tokens": 246,
+        "completion_tokens": 4,
+        "total_tokens": 250
+      }
+    },
+    {
+      "id": "EbixInc_20010515_10-Q_EX-10.3_4049767_EX-10.3_Co-Branding Agreement__Effective Date",
+      "source": "EbixInc_20010515_10-Q_EX-10.3_4049767_EX-10.3_Co-Branding Agreement",
+      "gold_context_hit": true,
+      "context_sha256": "0045b5bf6695179d33a34d2587dcb0fa8f5fba543a15385d4902f7b3b7e8ff5a",
+      "answer_sha256": "29a95dc2ab0f1629ed988778427087cc2e1810588453d68affe1e1717029eae4",
+      "exact_match": false,
+      "token_f1": 0.0,
+      "literal_source": true,
+      "gated_exact": false,
+      "gated_f1": 0.0,
+      "seconds": 5.5867,
+      "tokens": {
+        "prompt_tokens": 216,
+        "completion_tokens": 5,
+        "total_tokens": 221
+      }
+    }
+  ]
+}

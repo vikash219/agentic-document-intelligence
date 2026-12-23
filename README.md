@@ -68,3 +68,7 @@ Independent portfolio project; not a Thomson Reuters or client system. See LICEN
 ## Reproducible local LLM pilot
 
 [Benchmark v2 — public data, model hash, runnable code, and actual results](benchmark_v2/README.md). 6 inference cases: LLM 0.00% exact match; 33.93% mean token F1. Experimental evidence only; existing benchmark results and application behavior are unchanged.
+
+### Second local model
+
+Qwen2.5-1.5B-Instruct: 6 matched public-data pilot cases, exact match 16.67%, mean token F1 40.18%. Source reconstruction verified; full-split inference remains pending. [Results and reproducibility instructions](benchmark_v2/README.md).
