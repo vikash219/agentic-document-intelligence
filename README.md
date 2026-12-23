@@ -20,7 +20,7 @@ Document -> Ingest (text + provenance) -> Classify -> Extract candidates
 
 ## Try it
 
-Open [the sample dashboard](index.html) after downloading the repository.
+Open the [live public evidence-review demo](https://vikash219.github.io/agentic-document-intelligence/) or [the sample dashboard](index.html) after downloading the repository.
 
 ```bash
 python -m venv .venv
@@ -71,4 +71,26 @@ Independent portfolio project; not a Thomson Reuters or client system. See LICEN
 
 ### Second local model
 
-Qwen2.5-1.5B-Instruct: 6 matched public-data pilot cases, exact match 16.67%, mean token F1 40.18%. Source reconstruction verified; full-split inference remains pending. [Results and reproducibility instructions](benchmark_v2/README.md).
+Qwen2.5-1.5B-Instruct: 6 matched public-data pilot cases, exact match 16.67%, mean token F1 40.18%. Source reconstruction verified; a larger-scale shadow evaluation is reported below. [Results and reproducibility instructions](benchmark_v2/README.md).
+
+## Verified larger-scale Qwen shadow benchmark (2026-12-23)
+
+The [GitHub Actions run](https://github.com/vikash219/agentic-document-intelligence/actions/runs/51347546462) completed successfully. The 2 logs contained compressed report blocks; their uncompressed bytes matched the SHA-256 values printed by CI. The combined evaluation contains 734 distinct row IDs (no overlap between shards). Metrics were pooled across rows, not averaged across shard-level macro F1 values. The Qwen2.5-1.5B-Instruct model SHA-256 is `6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e`. This is a separate experimental shadow evaluation, not a change to the application default or a production certification.
+
+| Metric | Qwen 1.5B |
+|---|---:|
+| Exact match | 5.59% |
+| Mean token F1 | 19.44% |
+| Literal source rate | 30.65% |
+| Gated exact match | 5.45% |
+| Gated mean token F1 | 15.03% |
+| Gold context hit rate | 100.00% |
+
+CUAD selected 734 answerable contract extraction cases with gold context, not the complete 4,182-query retrieval benchmark. Model exact match was low even with gold context; a literal gate is not a correctness guarantee.
+
+### Report integrity
+
+| GitHub job | Uncompressed report SHA-256 |
+|---|---|
+| [158634408301](https://github.com/vikash219/agentic-document-intelligence/actions/runs/51347546462/job/158634408301) | `804fd7f044aaf92450a0865c74cbe868ca2b1f8829dbfed438dab24e48851941` |
+| [158634408969](https://github.com/vikash219/agentic-document-intelligence/actions/runs/51347546462/job/158634408969) | `ce06c4bd1cb70a14658e741521213348ef68a4169fead9f358fdf5234c6a95fb` |
