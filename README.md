@@ -64,3 +64,7 @@ This version uses deterministic stage orchestration, not a trained LLM or autono
 - `index.html`: interactive static report viewer
 
 Independent portfolio project; not a Thomson Reuters or client system. See LICENSE.
+
+## Reproducible local LLM pilot
+
+[Benchmark v2 — public data, model hash, runnable code, and actual results](benchmark_v2/README.md). 6 inference cases: LLM 0.00% exact match; 33.93% mean token F1. Experimental evidence only; existing benchmark results and application behavior are unchanged.
